@@ -1,13 +1,12 @@
 #!/usr/bin/env python3
 """
 Shijiazhuang Metro — Infinite Warm Paper Canvas Starter Renderer
-Author:  Zhaoxiong Ding (just Ding · https://zxding.com)
-License: Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0)
-         https://creativecommons.org/licenses/by-nc/4.0/
+Author:  Just Ding (https://zxding.com)
+License: Creative Commons Attribution 4.0 International (CC BY 4.0)
+         https://creativecommons.org/licenses/by/4.0/
 
-Free for personal, educational, and non-commercial use with attribution to
-Zhaoxiong Ding (zxding.com). Commercial use requires written permission
-(zhaoxiongding@gmail.com).
+Free for personal or commercial use (including monetized videos) with
+attribution to Just Ding (zxding.com).
 
 Quick test:
     pip install pillow numpy
