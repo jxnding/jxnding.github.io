@@ -1,13 +1,13 @@
 ---
 name: shijiazhuang-metro
-description: Produce vertical (9:16) explainer and devlog videos in the Shijiazhuang Metro (Infinite Metro Warm Paper Canvas) style — 3 vertical zones, 3 depth layers, bilingual WP7 Metro semantic timeline with per-pixel luminance inversion, oversized graphics, and BEN3 virtual green screen cutouts. Licensed under CC BY-NC 4.0 by Zhaoxiong Ding (zxding.com).
+description: Produce vertical (9:16) explainer and devlog videos in the Shijiazhuang Metro (Infinite Metro Warm Paper Canvas) style — 3 vertical zones, 3 depth layers, bilingual WP7 Metro semantic timeline with per-pixel luminance inversion, oversized graphics, and BEN3 virtual green screen cutouts. Licensed under CC BY 4.0 by Just Ding (zxding.com).
 ---
 
 # Shijiazhuang Metro — Infinite Warm Paper Canvas Style
 
-> **Author:** Zhaoxiong Ding (`just Ding` · https://zxding.com)  
-> **License:** Creative Commons Attribution-NonCommercial 4.0 International (`CC BY-NC 4.0`).  
-> Free for personal, educational, and non-commercial use with attribution to **Zhaoxiong Ding (zxding.com)**. Commercial use requires written permission (`zhaoxiongding@gmail.com`).
+> **Author:** Just Ding (https://zxding.com)  
+> **License:** Creative Commons Attribution 4.0 International (`CC BY 4.0`).  
+> Free for any personal or commercial use with attribution to **Just Ding (zxding.com)**.
 
 Shijiazhuang Metro is a vertical (`1080 × 1920`, 60 fps) video editing and visual layout system designed to feel like an **infinite warm-paper editorial canvas** instead of a cramped PowerPoint deck.
 
@@ -104,9 +104,7 @@ See `metro_canvas.py` in this package for ready-to-use Python (Pillow + NumPy) i
 
 ---
 
-## Attribution & Licensing (`CC BY-NC 4.0`)
+## Attribution & Licensing (`CC BY 4.0`)
 
-If you use this style, skill, or starter code in a non-commercial project, please include credit:
-> *"Editing style based on Shijiazhuang Metro by Zhaoxiong Ding (zxding.com), licensed under CC BY-NC 4.0."*
-
-For commercial licensing inquiries, contact **zhaoxiongding@gmail.com**.
+Free to use for personal or commercial projects (including monetized videos). Please include credit:
+> *"Editing style based on Shijiazhuang Metro by Just Ding (zxding.com), licensed under CC BY 4.0."*
