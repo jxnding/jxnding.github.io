@@ -1,0 +1,20 @@
+/* ==========================================================================
+   Shijiazhuang Metro — Reusable Web CSS Design Tokens
+   Author:  Zhaoxiong Ding (just Ding · https://zxding.com)
+   License: Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0)
+   ========================================================================== */
+:root {
+  --metro-paper: #EFE9DC;
+  --metro-paper-alt: #E5DEC9;
+  --metro-paper-hi: #F7F3E9;
+  --metro-ink: #161512;
+  --metro-muted: #736D62;
+  --metro-inactive: rgba(22, 21, 18, 0.25);
+  --metro-rule: rgba(40, 38, 34, 0.20);
+  --metro-vermilion: #C2261E;
+  --metro-vermilion-soft: #E89E96;
+  --metro-subtitle-hi: #FFE135;
+  --metro-ease: cubic-bezier(0.1, 0.9, 0.2, 1);
+  --metro-font-display: "Futura", "Avenir Next", "Century Gothic", "PingFang SC", "Noto Sans SC", sans-serif;
+  --metro-font-zh: "PingFang SC", "Noto Sans SC", "Hiragino Sans GB", sans-serif;
+}

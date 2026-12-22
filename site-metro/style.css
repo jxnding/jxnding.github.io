@@ -1006,21 +1006,201 @@ img { display: block; max-width: 100%; }
 }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
+/* Shijiazhuang Metro Download Card (Home) & Dedicated Style Tab */
+.metro-drop-card {
+  border: 1px solid var(--rule);
+  border-left: 3.5px solid var(--vermilion);
+  background: rgba(247, 243, 233, 0.84);
+}
+.metro-drop-media {
+  position: relative;
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  border-bottom: 1px solid var(--rule);
+  background: var(--paper-alt);
+}
+.metro-drop-media img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  transition: transform 0.36s var(--ease-metro);
+}
+.metro-drop-media:hover img { transform: scale(1.03); }
+.license-pill {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  padding: 4px 8px;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--font-geo);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+.metro-drop-body { padding: 12px; }
+.metro-drop-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+
+.metro-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+  margin-bottom: 24px;
+}
+.metro-hero-visual {
+  border: 1.5px solid var(--ink);
+  background: var(--paper-alt);
+  overflow: hidden;
+}
+.metro-hero-visual img { width: 100%; height: auto; }
+.metro-hero-dl {
+  padding: 18px;
+  border: 1px solid var(--rule);
+  border-left: 3.5px solid var(--vermilion);
+  background: rgba(247, 243, 233, 0.84);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.dl-title {
+  margin: 4px 0 8px;
+  font-family: var(--font-geo);
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+.dl-copy {
+  margin: 0 0 16px;
+  font-size: 13.5px;
+  color: var(--ink-soft);
+}
+.dl-copy code, .panel-lead code, .spec-list code {
+  font-family: "Menlo", "SF Mono", ui-monospace, monospace;
+  font-size: 0.9em;
+  padding: 1px 4px;
+  background: rgba(22, 21, 18, 0.07);
+}
+.dl-btn-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.file-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 16px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--rule);
+  font-family: "Menlo", "SF Mono", ui-monospace, monospace;
+  font-size: 11.5px;
+  color: var(--vermilion);
+}
+.file-links a:hover { text-decoration: underline; }
+
+.spec-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  margin-bottom: 24px;
+}
+.spec-card {
+  padding: 16px;
+  border: 1px solid var(--rule);
+  background: rgba(247, 243, 233, 0.72);
+}
+.spec-list {
+  margin: 10px 0 0;
+  padding-left: 18px;
+  font-size: 13.5px;
+  color: var(--ink-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.spec-list strong { color: var(--ink); }
+
+.palette-section { margin-bottom: 24px; }
+.swatch-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 10px;
+}
+.swatch {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  border: 1px solid var(--rule);
+  background: rgba(247, 243, 233, 0.8);
+  transition: transform 0.14s var(--ease-metro), border-color 0.14s;
+}
+.swatch:hover { transform: translateY(-2px); border-color: var(--ink); }
+.swatch-chip {
+  height: 44px;
+  width: 100%;
+  border-bottom: 1px solid var(--rule);
+}
+.swatch-info { padding: 8px 9px; }
+.swatch-hex {
+  font-family: "Menlo", "SF Mono", ui-monospace, monospace;
+  font-size: 12px;
+  font-weight: 700;
+}
+.swatch-name {
+  font-family: var(--font-geo);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.license-box {
+  padding: 16px 18px;
+  border: 1.5px solid var(--ink);
+  border-left: 4px solid var(--vermilion);
+  background: rgba(247, 243, 233, 0.85);
+}
+.license-copy {
+  margin: 8px 0 12px;
+  font-size: 13.5px;
+  color: var(--ink-soft);
+}
+.license-copy strong { color: var(--ink); }
+.license-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+}
+
 /* --------------------------------------------------------------------------
    Responsive Desktop Breakpoint (>= 760px)
    -------------------------------------------------------------------------- */
 @media (min-width: 760px) {
   .app-shell { padding: 0 36px 72px; }
   .pivot-bar { margin: 0 -36px 26px; padding: 22px 36px 0; }
-  .metro-pivot { gap: 36px; padding-bottom: 16px; }
+  .metro-pivot { gap: 32px; padding-bottom: 16px; }
   .pivot-zh { font-size: 16px; }
-  .pivot-en { font-size: 30px; }
+  .pivot-en { font-size: 28px; }
 
   .links-layout {
-    grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
     gap: 44px;
     align-items: start;
   }
+  .metro-hero-grid {
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+    gap: 24px;
+    align-items: stretch;
+  }
+  .spec-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .masonry { column-count: 3; column-gap: 22px; }
   .about-grid {
     grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);

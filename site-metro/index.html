@@ -20,6 +20,7 @@
   <div class="bg-stage" aria-hidden="true">
     <div class="bg-track" id="bg-track">
       <span class="bg-word" data-for="links">JUST DING</span>
+      <span class="bg-word" data-for="metro-style">石家庄 METRO</span>
       <span class="bg-word" data-for="paintings">PAINTINGS</span>
       <span class="bg-word" data-for="sketches">SKETCHES</span>
       <span class="bg-word" data-for="tier-list">TIER LIST</span>
@@ -33,6 +34,9 @@
       <nav class="metro-pivot" id="metro-pivot" role="tablist" aria-label="Sections">
         <button class="pivot-tab active" role="tab" aria-selected="true" data-tab="links">
           <span class="pivot-zh">主页</span><span class="pivot-en">links</span>
+        </button>
+        <button class="pivot-tab" role="tab" aria-selected="false" data-tab="metro-style">
+          <span class="pivot-zh">风格</span><span class="pivot-en">metro</span>
         </button>
         <button class="pivot-tab" role="tab" aria-selected="false" data-tab="paintings">
           <span class="pivot-zh">画作</span><span class="pivot-en">paintings</span>
@@ -89,12 +93,34 @@
             </div>
           </div>
 
-          <!-- Right Column (below on mobile): Food Tier List + Quick Gallery Preview -->
+          <!-- Right Column (below on mobile): Shijiazhuang Metro Download + Food Tier List + Quick Gallery -->
           <aside class="links-secondary">
-            <!-- Food Tier List Card -->
+            <!-- Featured: Shijiazhuang Metro Style Skill & Repo -->
             <div class="feature-block" data-stagger="8">
               <div class="block-label">
-                <span class="kicker red">02 · Food Reviews</span>
+                <span class="kicker red">02 · Editing Style · Free Download</span>
+                <button class="text-jump" type="button" data-jump="metro-style">Docs &amp; files →</button>
+              </div>
+              <div class="metro-drop-card">
+                <button class="metro-drop-media" type="button" data-jump="metro-style" aria-label="Open Shijiazhuang Metro Style details">
+                  <img src="media/metro_style_cover.jpg" alt="Shijiazhuang Metro Infinite Canvas Editing Style" />
+                  <span class="license-pill">CC BY-NC 4.0</span>
+                </button>
+                <div class="metro-drop-body">
+                  <div class="card-title">石家庄 Shijiazhuang Metro</div>
+                  <div class="card-sub">3 zones · 3 layers · AI agent SKILL.md + Python starter renderer. Non-commercial with attribution.</div>
+                  <div class="metro-drop-actions">
+                    <a class="metro-btn accent" href="shijiazhuang-metro/shijiazhuang-metro-skill.zip" download>Download .ZIP ↓</a>
+                    <button class="metro-btn" type="button" data-jump="metro-style">Inspect style →</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Food Tier List Card -->
+            <div class="feature-block" data-stagger="9">
+              <div class="block-label">
+                <span class="kicker red">03 · Food Reviews</span>
                 <button class="text-jump" type="button" data-jump="tier-list">Full view →</button>
               </div>
               <button class="tier-preview" id="home-tier-trigger" type="button" aria-label="Open zoomable Food Tier List">
@@ -112,9 +138,9 @@
             </div>
 
             <!-- Quick Paintings Strip -->
-            <div class="feature-block" data-stagger="9">
+            <div class="feature-block" data-stagger="10">
               <div class="block-label">
-                <span class="kicker">03 · Paintings &amp; Sketches</span>
+                <span class="kicker">04 · Paintings &amp; Sketches</span>
                 <button class="text-jump" type="button" data-jump="paintings">All 10 →</button>
               </div>
               <div class="mini-gallery" id="home-paintings"></div>
@@ -124,6 +150,79 @@
               </div>
             </div>
           </aside>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 2: SHIJIAZHUANG METRO STYLE ==================== -->
+      <section class="panel" id="panel-metro-style" data-panel="metro-style" role="tabpanel" hidden>
+        <div class="panel-head" data-stagger="0">
+          <div class="kicker red">Infinite Warm Paper Canvas · 无限画布风格</div>
+          <div class="panel-head-row">
+            <h2 class="panel-h2">Shijiazhuang Metro</h2>
+            <span class="count-tag">CC BY-NC 4.0</span>
+          </div>
+          <p class="panel-lead">My vertical (9:16) editing style built to feel like an infinite canvas instead of a cramped PowerPoint deck. Download the AI agent <code>SKILL.md</code>, Python starter renderer, and CSS tokens below.</p>
+        </div>
+
+        <div class="metro-hero-grid">
+          <div class="metro-hero-visual" data-stagger="1">
+            <img src="media/metro_style_cover.jpg" alt="Shijiazhuang Metro Style Cover" />
+          </div>
+          <div class="metro-hero-dl" data-stagger="2">
+            <div class="kicker red">Download Package · 22 KB</div>
+            <h3 class="dl-title">Skill + Starter Repo</h3>
+            <p class="dl-copy">Drop <code>shijiazhuang-metro/</code> into Claude Code, Antigravity, Cursor, or Codex skills — or run <code>python3 metro_canvas.py --demo</code> to render a 1080×1920 sample frame immediately.</p>
+            <div class="dl-btn-stack">
+              <a class="metro-btn accent" href="shijiazhuang-metro/shijiazhuang-metro-skill.zip" download>Download Skill + Repo (.zip) ↓</a>
+              <a class="metro-btn" href="https://github.com/jxnding/jxnding.github.io/tree/gh-pages/shijiazhuang-metro" target="_blank" rel="noopener noreferrer">Browse Repo on GitHub ↗</a>
+            </div>
+            <div class="file-links">
+              <a href="shijiazhuang-metro/SKILL.md" target="_blank" rel="noopener">SKILL.md ↗</a>
+              <a href="shijiazhuang-metro/metro_canvas.py" target="_blank" rel="noopener">metro_canvas.py ↗</a>
+              <a href="shijiazhuang-metro/theme.css" target="_blank" rel="noopener">theme.css ↗</a>
+              <a href="shijiazhuang-metro/LICENSE" target="_blank" rel="noopener">LICENSE ↗</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="spec-grid" data-stagger="3">
+          <div class="spec-card">
+            <div class="kicker red">3 Vertical Zones · 三大分区</div>
+            <ol class="spec-list">
+              <li><strong>Top Semantic Timeline:</strong> Bilingual WP7 Metro chapter bar with word-as-a-progress-bar vermilion sweep and per-pixel luminance auto-inversion over dark graphics.</li>
+              <li><strong>Oversized Graphics Canvas:</strong> Full-height <code>0..1920</code> bleed — real UIs, 3D renders, and photography expand freely without PowerPoint boxes.</li>
+              <li><strong>Talking Head + Subtitles:</strong> Bottom-anchored BEN3 virtual green screen cutout (zero fade/border) + centered stroked pop-down bilingual subtitles.</li>
+            </ol>
+          </div>
+
+          <div class="spec-card">
+            <div class="kicker red">3 Depth Layers · 三层纵深</div>
+            <ol class="spec-list">
+              <li><strong>Layer 1 (Back):</strong> <code>#EFE9DC</code> Warm Paper + oversized low-contrast geometric display words that spring-drop on beat changes.</li>
+              <li><strong>Layer 2 (Middle):</strong> Oversized graphics, real receipts, and clean true-alpha assets with cubic ease-out motion.</li>
+              <li><strong>Layer 3 (Front):</strong> Auto-inverting Metro timeline + BEN3 presenter matte + centered bilingual subtitles (2–3 char Chinese chunks above English).</li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="palette-section" data-stagger="4">
+          <div class="block-label">
+            <span class="kicker">Color Tokens · Click to copy hex</span>
+          </div>
+          <div class="swatch-row" id="metro-swatches"></div>
+        </div>
+
+        <div class="license-box" data-stagger="5">
+          <div class="kicker red">License · Attribution-NonCommercial 4.0 (CC BY-NC 4.0)</div>
+          <p class="license-copy">
+            Free to share, remix, and use in personal, educational, and <strong>non-commercial</strong> projects with credit to
+            <strong>Zhaoxiong Ding (just Ding · zxding.com)</strong>. Commercial use (paid client work, commercial templates, agency packages, or resale) requires written permission.
+          </p>
+          <div class="license-links">
+            <a class="text-jump" href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener noreferrer">Read CC BY-NC 4.0 Deed ↗</a>
+            <a class="text-jump" href="shijiazhuang-metro/LICENSE" target="_blank" rel="noopener">View LICENSE file ↗</a>
+            <a class="text-jump" href="mailto:zhaoxiongding@gmail.com?subject=Shijiazhuang%20Metro%20Commercial%20License">Commercial inquiry →</a>
+          </div>
         </div>
       </section>
 

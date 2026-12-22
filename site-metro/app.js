@@ -67,9 +67,16 @@
         src: "media/tier_list.jpg",
       },
     ],
+    swatches: [
+      { hex: "#EFE9DC", name: "Warm Paper" },
+      { hex: "#161512", name: "Ink" },
+      { hex: "#C2261E", name: "Editorial Vermilion" },
+      { hex: "#E89E96", name: "Sweep Pink" },
+      { hex: "#FFE135", name: "Active Subtitle" },
+    ],
   };
 
-  const TABS = ["links", "paintings", "sketches", "tier-list", "about"];
+  const TABS = ["links", "metro-style", "paintings", "sketches", "tier-list", "about"];
   let currentTab = "links";
 
   // --------------------------------------------------------------------------
@@ -128,6 +135,27 @@
   }
   renderMasonry("paintings-grid", DATA.paintings);
   renderMasonry("sketches-grid", DATA.sketches);
+
+  // Render clickable copy-hex swatches on Shijiazhuang Metro tab
+  const swatchRow = document.getElementById("metro-swatches");
+  if (swatchRow) {
+    DATA.swatches.forEach((sw) => {
+      const btn = document.createElement("button");
+      btn.className = "swatch";
+      btn.type = "button";
+      btn.innerHTML = `
+        <span class="swatch-chip" style="background:${sw.hex}"></span>
+        <span class="swatch-info">
+          <div class="swatch-hex">${sw.hex}</div>
+          <div class="swatch-name">${sw.name}</div>
+        </span>`;
+      btn.addEventListener("click", async () => {
+        try { await navigator.clipboard.writeText(sw.hex); showToast(`Copied ${sw.hex} · ${sw.name}`); }
+        catch { showToast(`${sw.hex} · ${sw.name}`); }
+      });
+      swatchRow.appendChild(btn);
+    });
+  }
 
   // Assign CSS stagger index custom property
   function applyStaggerVars(root) {
