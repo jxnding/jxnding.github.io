@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#EFE9DC" />
+  <title>just Ding 🔔 — Zhaoxiong Ding · 丁肇雄</title>
+  <meta name="description" content="Zhaoxiong Ding (just Ding) — Painter, short-form videos on food, history & tech, cumulative food tier list, and gallery." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- 3-Way Diagonal Warm-Paper Intro Slash (0.55s architectural unveil) -->
+  <div class="intro-slash" id="intro-slash" aria-hidden="true">
+    <div class="slash-plane p1"></div>
+    <div class="slash-plane p2"></div>
+    <div class="slash-plane p3"></div>
+  </div>
+
+  <!-- Layer 1: Full-Viewport Giant Low-Contrast WP7 Metro Parallax Display Word -->
+  <div class="bg-stage" aria-hidden="true">
+    <div class="bg-track" id="bg-track">
+      <span class="bg-word" data-for="links">JUST DING</span>
+      <span class="bg-word" data-for="metro-style">石家庄 METRO</span>
+      <span class="bg-word" data-for="paintings">PAINTINGS</span>
+      <span class="bg-word" data-for="sketches">SKETCHES</span>
+      <span class="bg-word" data-for="tier-list">TIER LIST</span>
+      <span class="bg-word" data-for="about">DING 丁肇雄</span>
+    </div>
+  </div>
+
+  <div class="app-shell">
+    <!-- Layer 3: Top WP7 Metro Bilingual Horizontal Pivot Header -->
+    <header class="pivot-bar">
+      <nav class="metro-pivot" id="metro-pivot" role="tablist" aria-label="Sections">
+        <button class="pivot-tab active" role="tab" aria-selected="true" data-tab="links">
+          <span class="pivot-zh">主页</span><span class="pivot-en">links</span>
+        </button>
+        <button class="pivot-tab" role="tab" aria-selected="false" data-tab="metro-style">
+          <span class="pivot-zh">风格</span><span class="pivot-en">metro</span>
+        </button>
+        <button class="pivot-tab" role="tab" aria-selected="false" data-tab="paintings">
+          <span class="pivot-zh">画作</span><span class="pivot-en">paintings</span>
+        </button>
+        <button class="pivot-tab" role="tab" aria-selected="false" data-tab="sketches">
+          <span class="pivot-zh">素描</span><span class="pivot-en">sketches</span>
+        </button>
+        <button class="pivot-tab" role="tab" aria-selected="false" data-tab="tier-list">
+          <span class="pivot-zh">榜单</span><span class="pivot-en">tier list</span>
+        </button>
+        <button class="pivot-tab" role="tab" aria-selected="false" data-tab="about">
+          <span class="pivot-zh">关于</span><span class="pivot-en">about</span>
+        </button>
+        <span class="pivot-indicator" id="pivot-indicator" aria-hidden="true"></span>
+      </nav>
+    </header>
+
+    <!-- Pivot Viewport -->
+    <main class="pivot-viewport" id="pivot-viewport">
+
+      <!-- ==================== TAB 1: LINKS (LINKTREE REPLACEMENT) ==================== -->
+      <section class="panel active" id="panel-links" data-panel="links" role="tabpanel">
+        <div class="links-layout">
+          <!-- Left Column: Identity + 5 Linktree Socials -->
+          <div class="links-primary">
+            <div class="masthead" data-stagger="0">
+              <div class="pfp-frame">
+                <img class="pfp" src="images/pfp.jpg" alt="Zhaoxiong Ding" />
+                <span class="pfp-corner" aria-hidden="true"></span>
+              </div>
+              <div class="masthead-text">
+                <div class="kicker">Zhaoxiong Ding · 丁肇雄</div>
+                <h1 class="brand">just Ding <span class="bell" aria-hidden="true">🔔</span></h1>
+                <p class="bio">Painter. Short videos on food, history &amp; tech.</p>
+              </div>
+            </div>
+
+            <div class="block-label" data-stagger="1">
+              <span class="kicker red">01 · Elsewhere</span>
+              <span class="kicker-right">5 platforms</span>
+            </div>
+
+            <div class="link-stack" id="social-links"></div>
+
+            <!-- Direct Email Action Strip -->
+            <div class="email-bar" data-stagger="7">
+              <a class="email-main" href="mailto:zhaoxiongding@gmail.com">
+                <span class="email-tag">Email</span>
+                <span class="email-addr">zhaoxiongding@gmail.com</span>
+              </a>
+              <button class="copy-btn" id="copy-email-btn" type="button" aria-label="Copy email">
+                Copy
+              </button>
+            </div>
+          </div>
+
+          <!-- Right Column (below on mobile): Shijiazhuang Metro Download + Food Tier List + Quick Gallery -->
+          <aside class="links-secondary">
+            <!-- Featured: Shijiazhuang Metro Style Skill & Repo -->
+            <div class="feature-block" data-stagger="8">
+              <div class="block-label">
+                <span class="kicker red">02 · Editing Style · Free Download</span>
+                <button class="text-jump" type="button" data-jump="metro-style">Docs &amp; files →</button>
+              </div>
+              <div class="metro-drop-card">
+                <button class="metro-drop-media" type="button" data-jump="metro-style" aria-label="Open Shijiazhuang Metro Style details">
+                  <img src="media/metro_style_cover.jpg" alt="Shijiazhuang Metro Infinite Canvas Editing Style" />
+                  <span class="license-pill">CC BY-NC 4.0</span>
+                </button>
+                <div class="metro-drop-body">
+                  <div class="card-title">石家庄 Shijiazhuang Metro</div>
+                  <div class="card-sub">3 zones · 3 layers · AI agent SKILL.md + Python starter renderer. Non-commercial with attribution.</div>
+                  <div class="metro-drop-actions">
+                    <a class="metro-btn accent" href="shijiazhuang-metro/shijiazhuang-metro-skill.zip" download>Download .ZIP ↓</a>
+                    <button class="metro-btn" type="button" data-jump="metro-style">Inspect style →</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Food Tier List Card -->
+            <div class="feature-block" data-stagger="9">
+              <div class="block-label">
+                <span class="kicker red">03 · Food Reviews</span>
+                <button class="text-jump" type="button" data-jump="tier-list">Full view →</button>
+              </div>
+              <button class="tier-preview" id="home-tier-trigger" type="button" aria-label="Open zoomable Food Tier List">
+                <div class="tier-preview-head">
+                  <div>
+                    <div class="card-title">The Food Tier List</div>
+                    <div class="card-sub">Updated after every review · Tap to zoom</div>
+                  </div>
+                  <span class="zoom-badge">ZOOM ↗</span>
+                </div>
+                <div class="tier-img-wrap">
+                  <img src="media/tier_list.jpg" alt="Cumulative Food Tier List" />
+                </div>
+              </button>
+            </div>
+
+            <!-- Quick Paintings Strip -->
+            <div class="feature-block" data-stagger="10">
+              <div class="block-label">
+                <span class="kicker">04 · Paintings &amp; Sketches</span>
+                <button class="text-jump" type="button" data-jump="paintings">All 10 →</button>
+              </div>
+              <div class="mini-gallery" id="home-paintings"></div>
+              <div class="quick-nav-row">
+                <button class="metro-btn" type="button" data-jump="paintings">Browse 10 paintings →</button>
+                <button class="metro-btn ghost" type="button" data-jump="sketches">5 sketches →</button>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 2: SHIJIAZHUANG METRO STYLE ==================== -->
+      <section class="panel" id="panel-metro-style" data-panel="metro-style" role="tabpanel" hidden>
+        <div class="panel-head" data-stagger="0">
+          <div class="kicker red">Infinite Warm Paper Canvas · 无限画布风格</div>
+          <div class="panel-head-row">
+            <h2 class="panel-h2">Shijiazhuang Metro</h2>
+            <span class="count-tag">CC BY-NC 4.0</span>
+          </div>
+          <p class="panel-lead">My vertical (9:16) editing style built to feel like an infinite canvas instead of a cramped PowerPoint deck. Download the AI agent <code>SKILL.md</code>, Python starter renderer, and CSS tokens below.</p>
+        </div>
+
+        <div class="metro-hero-grid">
+          <div class="metro-hero-visual" data-stagger="1">
+            <img src="media/metro_style_cover.jpg" alt="Shijiazhuang Metro Style Cover" />
+          </div>
+          <div class="metro-hero-dl" data-stagger="2">
+            <div class="kicker red">Download Package · 22 KB</div>
+            <h3 class="dl-title">Skill + Starter Repo</h3>
+            <p class="dl-copy">Drop <code>shijiazhuang-metro/</code> into Claude Code, Antigravity, Cursor, or Codex skills — or run <code>python3 metro_canvas.py --demo</code> to render a 1080×1920 sample frame immediately.</p>
+            <div class="dl-btn-stack">
+              <a class="metro-btn accent" href="shijiazhuang-metro/shijiazhuang-metro-skill.zip" download>Download Skill + Repo (.zip) ↓</a>
+              <a class="metro-btn" href="https://github.com/jxnding/jxnding.github.io/tree/gh-pages/shijiazhuang-metro" target="_blank" rel="noopener noreferrer">Browse Repo on GitHub ↗</a>
+            </div>
+            <div class="file-links">
+              <a href="shijiazhuang-metro/SKILL.md" target="_blank" rel="noopener">SKILL.md ↗</a>
+              <a href="shijiazhuang-metro/metro_canvas.py" target="_blank" rel="noopener">metro_canvas.py ↗</a>
+              <a href="shijiazhuang-metro/theme.css" target="_blank" rel="noopener">theme.css ↗</a>
+              <a href="shijiazhuang-metro/LICENSE" target="_blank" rel="noopener">LICENSE ↗</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="spec-grid" data-stagger="3">
+          <div class="spec-card">
+            <div class="kicker red">3 Vertical Zones · 三大分区</div>
+            <ol class="spec-list">
+              <li><strong>Top Semantic Timeline:</strong> Bilingual WP7 Metro chapter bar with word-as-a-progress-bar vermilion sweep and per-pixel luminance auto-inversion over dark graphics.</li>
+              <li><strong>Oversized Graphics Canvas:</strong> Full-height <code>0..1920</code> bleed — real UIs, 3D renders, and photography expand freely without PowerPoint boxes.</li>
+              <li><strong>Talking Head + Subtitles:</strong> Bottom-anchored BEN3 virtual green screen cutout (zero fade/border) + centered stroked pop-down bilingual subtitles.</li>
+            </ol>
+          </div>
+
+          <div class="spec-card">
+            <div class="kicker red">3 Depth Layers · 三层纵深</div>
+            <ol class="spec-list">
+              <li><strong>Layer 1 (Back):</strong> <code>#EFE9DC</code> Warm Paper + oversized low-contrast geometric display words that spring-drop on beat changes.</li>
+              <li><strong>Layer 2 (Middle):</strong> Oversized graphics, real receipts, and clean true-alpha assets with cubic ease-out motion.</li>
+              <li><strong>Layer 3 (Front):</strong> Auto-inverting Metro timeline + BEN3 presenter matte + centered bilingual subtitles (2–3 char Chinese chunks above English).</li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="palette-section" data-stagger="4">
+          <div class="block-label">
+            <span class="kicker">Color Tokens · Click to copy hex</span>
+          </div>
+          <div class="swatch-row" id="metro-swatches"></div>
+        </div>
+
+        <div class="license-box" data-stagger="5">
+          <div class="kicker red">License · Attribution-NonCommercial 4.0 (CC BY-NC 4.0)</div>
+          <p class="license-copy">
+            Free to share, remix, and use in personal, educational, and <strong>non-commercial</strong> projects with credit to
+            <strong>Zhaoxiong Ding (just Ding · zxding.com)</strong>. Commercial use (paid client work, commercial templates, agency packages, or resale) requires written permission.
+          </p>
+          <div class="license-links">
+            <a class="text-jump" href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener noreferrer">Read CC BY-NC 4.0 Deed ↗</a>
+            <a class="text-jump" href="shijiazhuang-metro/LICENSE" target="_blank" rel="noopener">View LICENSE file ↗</a>
+            <a class="text-jump" href="mailto:zhaoxiongding@gmail.com?subject=Shijiazhuang%20Metro%20Commercial%20License">Commercial inquiry →</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 2: PAINTINGS ==================== -->
+      <section class="panel" id="panel-paintings" data-panel="paintings" role="tabpanel" hidden>
+        <div class="panel-head" data-stagger="0">
+          <div class="kicker red">01 · Archive · 2021–Present</div>
+          <div class="panel-head-row">
+            <h2 class="panel-h2">Paintings</h2>
+            <span class="count-tag">10 WORKS</span>
+          </div>
+          <p class="panel-lead">Acrylic, Procreate and Blender. Every piece shown uncropped — tap any work to inspect full size.</p>
+        </div>
+        <div class="masonry" id="paintings-grid"></div>
+      </section>
+
+      <!-- ==================== TAB 3: SKETCHES ==================== -->
+      <section class="panel" id="panel-sketches" data-panel="sketches" role="tabpanel" hidden>
+        <div class="panel-head" data-stagger="0">
+          <div class="kicker red">02 · Portrait &amp; Figure Studies</div>
+          <div class="panel-head-row">
+            <h2 class="panel-h2">Sketches</h2>
+            <span class="count-tag">5 STUDIES</span>
+          </div>
+          <p class="panel-lead">Graphite, charcoal, and digital portrait studies. Tap any piece to view full size.</p>
+        </div>
+        <div class="masonry" id="sketches-grid"></div>
+      </section>
+
+      <!-- ==================== TAB 4: FOOD TIER LIST ==================== -->
+      <section class="panel" id="panel-tier-list" data-panel="tier-list" role="tabpanel" hidden>
+        <div class="panel-head" data-stagger="0">
+          <div class="kicker red">03 · Food Reviews · 食物榜单</div>
+          <div class="panel-head-row">
+            <h2 class="panel-h2">The Tier List</h2>
+            <span class="count-tag">LIVE BOARD</span>
+          </div>
+          <p class="panel-lead">Every snack and drink ranked from S-tier to D-tier. Updated after each food review.</p>
+        </div>
+
+        <div class="tier-stage" data-stagger="1">
+          <button class="tier-board-btn" id="tier-board-zoom" type="button" aria-label="Zoom Food Tier List">
+            <img src="media/tier_list.jpg" alt="Cumulative Food Tier List" />
+            <span class="tier-board-hint">TAP TO INSPECT AT 2× ZOOM</span>
+          </button>
+          <div class="tier-actions">
+            <button class="metro-btn accent" type="button" id="tier-open-lb">Inspect full size ↗</button>
+            <a class="metro-btn" href="https://www.youtube.com/@mrzding" target="_blank" rel="noopener">Watch reviews on YouTube ↗</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 5: ABOUT ==================== -->
+      <section class="panel" id="panel-about" data-panel="about" role="tabpanel" hidden>
+        <div class="panel-head" data-stagger="0">
+          <div class="kicker red">04 · Zhaoxiong Ding · 丁肇雄</div>
+          <div class="panel-head-row">
+            <h2 class="panel-h2">About</h2>
+            <span class="count-tag">ZX DING</span>
+          </div>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-photos" data-stagger="1">
+            <figure class="about-photo-card">
+              <img src="images/me_island.webp" alt="Zhaoxiong Ding" />
+            </figure>
+            <figure class="about-photo-card">
+              <img src="images/me_sf.webp" alt="Zhaoxiong Ding in San Francisco" />
+            </figure>
+          </div>
+
+          <div class="about-body" data-stagger="2">
+            <p class="about-copy">Visual artist, programmer, and storyteller making paintings, 3D visual novels (<em>Leibstandarte</em>), and short videos about food, military history, and tech.</p>
+            <p class="about-copy muted">For commissions, sponsorships, or inquiries:</p>
+            <div class="about-actions">
+              <a class="metro-btn accent" href="mailto:zhaoxiongding@gmail.com">zhaoxiongding@gmail.com ↗</a>
+              <button class="metro-btn" type="button" id="about-copy-email">Copy email</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="foot">
+      <span>just Ding 🔔 · ZX Ding</span>
+      <span class="foot-links">
+        <a href="/privacy/">Privacy</a> ·
+        <a href="/terms/">Terms</a> ·
+        <a href="/data-deletion/">Data Deletion</a>
+      </span>
+    </footer>
+  </div>
+
+  <!-- Full-Screen Museum Lightbox (Supports Prev/Next, Keyboard, Touch Swipe, 2x Zoom) -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="lb-top">
+      <div class="lb-counter" id="lb-counter">01 / 10</div>
+      <div class="lb-controls">
+        <button class="lb-ctrl" id="lb-zoom" type="button" aria-label="Toggle zoom">2× Zoom</button>
+        <button class="lb-ctrl lb-close" id="lb-close" type="button" aria-label="Close">×</button>
+      </div>
+    </div>
+
+    <div class="lb-stage" id="lb-stage">
+      <button class="lb-nav lb-prev" id="lb-prev" type="button" aria-label="Previous">‹</button>
+      <div class="lb-img-wrap" id="lb-img-wrap">
+        <img id="lb-img" alt="" />
+      </div>
+      <button class="lb-nav lb-next" id="lb-next" type="button" aria-label="Next">›</button>
+    </div>
+
+    <div class="lb-caption">
+      <div class="lb-title" id="lb-title"></div>
+      <div class="lb-meta" id="lb-meta"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
