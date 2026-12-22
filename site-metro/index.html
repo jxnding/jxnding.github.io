@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>just Ding 🔔 — ZX Ding (Metro)</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="shell">
+    <div class="bg-word" aria-hidden="true">JUST DING</div>
+
+    <nav class="metro-pivot" aria-label="Primary">
+      <a class="pivot-tab active" href="index.html"><span class="pivot-zh">主页</span><span class="pivot-en">home</span></a>
+      <a class="pivot-tab" href="videos.html"><span class="pivot-zh">视频</span><span class="pivot-en">videos</span></a>
+      <a class="pivot-tab" href="paintings.html"><span class="pivot-zh">画作</span><span class="pivot-en">paintings</span></a>
+      <a class="pivot-tab" href="#about"><span class="pivot-zh">关于</span><span class="pivot-en">about</span></a>
+    </nav>
+
+    <header class="hero">
+      <div class="hero-top">
+        <img class="avatar" src="images/me_sf.webp" alt="Zhaoxiong Ding" />
+        <div class="hero-id">
+          <div class="kicker">Zhaoxiong Ding · 丁肇雄</div>
+          <h1 class="brand">just Ding 🔔</h1>
+          <p class="bio">Painter. I also make short videos about food, history and tech.</p>
+        </div>
+      </div>
+
+      <div class="social-strip" id="social-strip"></div>
+
+      <a class="tier-nudge" href="videos.html#tier-list">
+        <span>Here from a food review?</span>
+        <strong>The tier list →</strong>
+      </a>
+    </header>
+
+    <section class="sec">
+      <div class="sec-head">
+        <div>
+          <div class="sec-sub red">01 · Nothing bleeped</div>
+          <h2 class="sec-title">Uncensored cuts</h2>
+        </div>
+        <a class="sec-all" href="videos.html">All 3 →</a>
+      </div>
+      <div class="shelf" id="uncensored-shelf"></div>
+    </section>
+
+    <section class="sec">
+      <div class="sec-head">
+        <div>
+          <div class="sec-sub">02 · Acrylic, Procreate &amp; Blender</div>
+          <h2 class="sec-title">Paintings</h2>
+        </div>
+        <a class="sec-all" href="paintings.html">All 10 →</a>
+      </div>
+      <div class="shelf" id="paintings-shelf"></div>
+    </section>
+
+    <section class="sec">
+      <div class="sec-head">
+        <div>
+          <div class="sec-sub">03 · Portrait studies</div>
+          <h2 class="sec-title">Sketches</h2>
+        </div>
+        <a class="sec-all" href="paintings.html#sketches">All 5 →</a>
+      </div>
+      <div class="shelf" id="sketches-shelf"></div>
+    </section>
+
+    <section class="sec" id="about">
+      <div class="sec-head">
+        <div>
+          <div class="sec-sub">04 · Zhaoxiong Ding · 丁肇雄</div>
+          <h2 class="sec-title">About</h2>
+        </div>
+      </div>
+      <img class="about-img" src="images/me_island.webp" alt="Zhaoxiong Ding" />
+      <p class="about-copy">Visual artist, programmer, and storyteller working on <em>Leibstandarte</em>. Uncensored video cuts live here; paintings and sketches stay uncropped.</p>
+      <a class="metro-btn" href="mailto:zhaoxiongding@gmail.com">zhaoxiongding@gmail.com ↗</a>
+    </section>
+
+    <footer class="foot">
+      <span>just Ding 🔔</span>
+      <span>
+        <a href="/privacy/">Privacy</a> ·
+        <a href="/terms/">Terms</a> ·
+        <a href="/data-deletion/">Data Deletion</a>
+      </span>
+    </footer>
+  </main>
+
+  <script src="data.js"></script>
+  <script>
+    const D = window.ZXDING;
+    const sp = document.getElementById('social-strip');
+    D.profile.socials.forEach(s => {
+      const a = document.createElement('a');
+      a.className = 'social-link'; a.href = s.url; a.target = '_blank'; a.rel = 'noopener';
+      a.innerHTML = `<span>${s.label}</span><span class="arr">↗</span>`;
+      sp.appendChild(a);
+    });
+
+    const us = document.getElementById('uncensored-shelf');
+    D.videos.filter(v => v.uncensored).forEach(v => {
+      us.innerHTML += `
+        <a class="vid-card" href="watch.html?v=${encodeURIComponent(v.id)}">
+          <div class="vid-thumb-wrap">
+            <img class="vid-thumb" src="${v.cover}" alt="${v.title}" />
+            <span class="vid-badge">Uncensored</span>
+          </div>
+          <div class="vid-title">${v.title}</div>
+          <div class="vid-meta"><span class="unc">Unbleeped</span> · ${v.duration}</div>
+        </a>`;
+    });
+
+    const ps = document.getElementById('paintings-shelf');
+    D.paintings.slice(0, 5).forEach(p => {
+      const el = document.createElement('a');
+      el.className = 'art-card'; el.href = 'paintings.html';
+      el.innerHTML = `<img src="${p.src}" alt="${p.title}" /><div class="art-title">${p.title}</div><div class="art-meta">${p.medium}</div>`;
+      ps.appendChild(el);
+    });
+
+    const ss = document.getElementById('sketches-shelf');
+    D.sketches.slice(0, 4).forEach(s => {
+      const el = document.createElement('a');
+      el.className = 'art-card'; el.href = 'paintings.html#sketches';
+      el.innerHTML = `<img src="${s.src}" alt="${s.title}" /><div class="art-title">${s.title}</div><div class="art-meta">${s.medium}</div>`;
+      ss.appendChild(el);
+    });
+  </script>
+</body>
+</html>

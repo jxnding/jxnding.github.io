@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Paintings — just Ding 🔔 (Metro)</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="shell">
+    <div class="bg-word" aria-hidden="true">PAINTINGS</div>
+
+    <nav class="metro-pivot" aria-label="Primary">
+      <a class="pivot-tab" href="index.html"><span class="pivot-zh">主页</span><span class="pivot-en">home</span></a>
+      <a class="pivot-tab" href="videos.html"><span class="pivot-zh">视频</span><span class="pivot-en">videos</span></a>
+      <a class="pivot-tab active" href="paintings.html"><span class="pivot-zh">画作</span><span class="pivot-en">paintings</span></a>
+      <a class="pivot-tab" href="index.html#about"><span class="pivot-zh">关于</span><span class="pivot-en">about</span></a>
+    </nav>
+
+    <div class="kicker">Archive · 2021–Present</div>
+    <h1 class="page-h1">Paintings</h1>
+    <p class="page-lead">Acrylic, Procreate and Blender. Tap a piece to see it full size.</p>
+
+    <div class="sub-pivot">
+      <a class="sub-tab active" href="#paintings">Paintings (10)</a>
+      <a class="sub-tab" href="#sketches">Sketches (5)</a>
+    </div>
+
+    <section class="sec" id="paintings" style="padding-top: 14px;">
+      <div class="masonry" id="paintings-grid"></div>
+    </section>
+
+    <section class="sec" id="sketches">
+      <div class="sec-head">
+        <div>
+          <div class="sec-sub">02 · Portrait studies</div>
+          <h2 class="sec-title">Sketches</h2>
+        </div>
+      </div>
+      <div class="masonry" id="sketches-grid"></div>
+    </section>
+
+    <footer class="foot">
+      <span>just Ding 🔔</span>
+      <a href="mailto:zhaoxiongding@gmail.com">zhaoxiongding@gmail.com</a>
+    </footer>
+  </main>
+
+  <div class="lightbox" id="lb">
+    <button class="lightbox-close" id="lb-close" aria-label="Close">×</button>
+    <img id="lb-img" alt="" />
+    <div class="lightbox-cap" id="lb-cap"></div>
+  </div>
+
+  <script src="data.js"></script>
+  <script>
+    const D = window.ZXDING;
+    const lb = document.getElementById('lb');
+    function bindGrid(elId, items) {
+      const g = document.getElementById(elId);
+      items.forEach(item => {
+        const fig = document.createElement('figure');
+        fig.className = 'piece';
+        fig.innerHTML = `<img src="${item.src}" alt="${item.title}" /><div class="art-title">${item.title}</div><div class="art-meta">${item.medium}</div>`;
+        fig.onclick = () => {
+          document.getElementById('lb-img').src = item.src;
+          document.getElementById('lb-cap').textContent = `${item.title} · ${item.medium}`;
+          lb.classList.add('open');
+        };
+        g.appendChild(fig);
+      });
+    }
+    bindGrid('paintings-grid', D.paintings);
+    bindGrid('sketches-grid', D.sketches);
+    document.getElementById('lb-close').onclick = () => lb.classList.remove('open');
+    lb.onclick = (e) => { if (e.target === lb) lb.classList.remove('open'); };
+  </script>
+</body>
+</html>
