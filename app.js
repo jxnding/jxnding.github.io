@@ -3,7 +3,7 @@
    ========================================================================== */
 (() => {
   const DATA = {
-    email: "zhaoxiongding@gmail.com",
+    email: "ding@zxding.com",
     socials: [
       {
         idx: "01",
@@ -380,13 +380,15 @@
   async function copyEmail() {
     try {
       await navigator.clipboard.writeText(DATA.email);
-      showToast("Copied · zhaoxiongding@gmail.com");
+      showToast(`Copied · ${DATA.email}`);
     } catch {
       showToast(DATA.email);
     }
   }
-  document.getElementById("copy-email-btn").addEventListener("click", copyEmail);
-  document.getElementById("about-copy-email").addEventListener("click", copyEmail);
+  const copyBtn = document.getElementById("copy-email-btn");
+  if (copyBtn) copyBtn.addEventListener("click", copyEmail);
+  const aboutCopyBtn = document.getElementById("about-copy-email");
+  if (aboutCopyBtn) aboutCopyBtn.addEventListener("click", copyEmail);
 
   // --------------------------------------------------------------------------
   // 5. Boot & Intro Cleanup
