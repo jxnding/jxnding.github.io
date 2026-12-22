@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Videos — just Ding 🔔</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="shell">
+    <nav class="topbar">
+      <a class="back-link" href="index.html">‹ just Ding 🔔</a>
+    </nav>
+
+    <h1 class="page-h1">Videos</h1>
+    <p class="page-lead">Uncensored cuts play here. The rest open on YouTube.</p>
+
+    <div class="chips">
+      <a class="chip active" href="#tech">Tech</a>
+      <a class="chip" href="#history">History</a>
+      <a class="chip" href="#food">Food</a>
+      <a class="chip" href="#tier-list">Tier list</a>
+    </div>
+
+    <section class="sec" id="tech">
+      <div class="sec-head">
+        <h2 class="sec-title">Tech</h2>
+        <span class="sec-sub" id="tech-count"></span>
+      </div>
+      <div class="vid-grid" id="grid-tech"></div>
+    </section>
+
+    <section class="sec" id="history">
+      <div class="sec-head">
+        <h2 class="sec-title">History</h2>
+        <span class="sec-sub" id="history-count"></span>
+      </div>
+      <div class="vid-grid" id="grid-history"></div>
+    </section>
+
+    <section class="sec" id="food">
+      <div class="sec-head">
+        <h2 class="sec-title">Food</h2>
+        <span class="sec-sub" id="food-count"></span>
+      </div>
+
+      <div class="tier-card" id="tier-list">
+        <div class="tier-card-head">
+          <div>
+            <div class="art-title">The tier list</div>
+            <div class="art-meta">Updated after every food review.</div>
+          </div>
+          <a class="sec-all" href="#" id="zoom-tier">Zoom →</a>
+        </div>
+        <img src="media/tier_list.jpg" alt="Food tier list" id="tier-img" />
+      </div>
+
+      <div class="vid-grid" id="grid-food"></div>
+    </section>
+
+    <footer class="foot">
+      <span>just Ding 🔔</span>
+      <a href="mailto:zhaoxiongding@gmail.com">zhaoxiongding@gmail.com</a>
+    </footer>
+  </main>
+
+  <div class="lightbox" id="lb">
+    <button class="lightbox-close" id="lb-close" aria-label="Close">×</button>
+    <img id="lb-img" alt="" />
+    <div class="lightbox-cap" id="lb-cap"></div>
+  </div>
+
+  <script src="data.js"></script>
+  <script>
+    const D = window.ZXDING;
+    function cardHtml(v) {
+      const href = v.uncensored ? `watch.html?v=${encodeURIComponent(v.id)}` : v.youtubeUrl;
+      const target = v.uncensored ? '' : 'target="_blank" rel="noopener"';
+      const badge = v.uncensored
+        ? `<span class="unc">Uncensored</span> · ${v.duration}`
+        : `${v.duration} · YouTube ↗`;
+      return `
+        <a class="vid-card" href="${href}" ${target}>
+          <img class="vid-thumb" src="${v.cover}" alt="${v.title}" loading="lazy" />
+          <div class="vid-title">${v.title}</div>
+          <div class="vid-meta">${badge}</div>
+        </a>`;
+    }
+    ['Tech', 'History', 'Food'].forEach(cat => {
+      const list = D.videos.filter(v => v.category === cat);
+      document.getElementById(`${cat.toLowerCase()}-count`).textContent = `${list.length} videos`;
+      document.getElementById(`grid-${cat.toLowerCase()}`).innerHTML = list.map(cardHtml).join('');
+    });
+
+    const lb = document.getElementById('lb');
+    function openTier(e) {
+      if (e) e.preventDefault();
+      document.getElementById('lb-img').src = 'media/tier_list.jpg';
+      document.getElementById('lb-cap').textContent = 'Cumulative Food Tier List';
+      lb.classList.add('open');
+    }
+    document.getElementById('zoom-tier').onclick = openTier;
+    document.getElementById('tier-img').onclick = openTier;
+    document.getElementById('lb-close').onclick = () => lb.classList.remove('open');
+    lb.onclick = (e) => { if (e.target === lb) lb.classList.remove('open'); };
+  </script>
+</body>
+</html>

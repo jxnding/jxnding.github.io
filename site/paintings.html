@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Paintings — just Ding 🔔</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="shell">
+    <nav class="topbar">
+      <a class="back-link" href="index.html">‹ just Ding 🔔</a>
+    </nav>
+
+    <h1 class="page-h1">Paintings</h1>
+    <p class="page-lead">Acrylic, Procreate and Blender. Tap a piece to see it full size.</p>
+
+    <div class="chips">
+      <a class="chip active" href="#paintings">Paintings</a>
+      <a class="chip" href="#sketches">Sketches</a>
+    </div>
+
+    <section class="sec" id="paintings" style="padding-top: 4px;">
+      <div class="masonry" id="paintings-grid"></div>
+    </section>
+
+    <section class="sec" id="sketches">
+      <div class="sec-head">
+        <h2 class="sec-title">Sketches</h2>
+        <span class="sec-sub">Portrait studies</span>
+      </div>
+      <div class="masonry" id="sketches-grid"></div>
+    </section>
+
+    <footer class="foot">
+      <span>just Ding 🔔</span>
+      <a href="mailto:zhaoxiongding@gmail.com">zhaoxiongding@gmail.com</a>
+    </footer>
+  </main>
+
+  <div class="lightbox" id="lb">
+    <button class="lightbox-close" id="lb-close" aria-label="Close">×</button>
+    <img id="lb-img" alt="" />
+    <div class="lightbox-cap" id="lb-cap"></div>
+  </div>
+
+  <script src="data.js"></script>
+  <script>
+    const D = window.ZXDING;
+    const lb = document.getElementById('lb');
+    function bindGrid(elId, items) {
+      const g = document.getElementById(elId);
+      items.forEach(item => {
+        const fig = document.createElement('figure');
+        fig.className = 'piece';
+        fig.innerHTML = `<img src="${item.src}" alt="${item.title}" /><div class="art-title">${item.title}</div><div class="art-meta">${item.medium}</div>`;
+        fig.onclick = () => {
+          document.getElementById('lb-img').src = item.src;
+          document.getElementById('lb-cap').textContent = `${item.title} · ${item.medium}`;
+          lb.classList.add('open');
+        };
+        g.appendChild(fig);
+      });
+    }
+    bindGrid('paintings-grid', D.paintings);
+    bindGrid('sketches-grid', D.sketches);
+    document.getElementById('lb-close').onclick = () => lb.classList.remove('open');
+    lb.onclick = (e) => { if (e.target === lb) lb.classList.remove('open'); };
+  </script>
+</body>
+</html>

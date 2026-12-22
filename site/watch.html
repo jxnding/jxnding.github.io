@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Watch — just Ding 🔔</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="shell">
+    <nav class="topbar">
+      <a class="back-link" href="videos.html">‹ Videos</a>
+    </nav>
+
+    <div class="player-wrap" id="player-wrap">
+      <img class="player-poster" id="poster" alt="" />
+      <button class="player-play" id="play-btn" aria-label="Play">
+        <span class="player-play-btn">▶</span>
+      </button>
+      <div class="player-bar">
+        <span id="time-lbl">0:00</span>
+        <span id="dur-lbl">0:43</span>
+        <button class="cc-btn on" id="cc-btn">CC</button>
+      </div>
+    </div>
+
+    <div class="watch-label">Uncensored · Nothing bleeped</div>
+    <h1 class="watch-title" id="w-title"></h1>
+    <div class="watch-meta" id="w-meta"></div>
+    <p class="watch-desc" id="w-desc"></p>
+
+    <div class="watch-actions">
+      <a class="pill" id="yt-btn" target="_blank" rel="noopener">Bleeped on YouTube ↗</a>
+      <button class="pill" id="share-btn">Share</button>
+    </div>
+
+    <section class="sec">
+      <div class="sec-head">
+        <h2 class="sec-title">More uncensored</h2>
+        <a class="sec-all" href="videos.html">All videos →</a>
+      </div>
+      <div class="shelf" id="more-shelf"></div>
+    </section>
+
+    <footer class="foot">
+      <span>just Ding 🔔</span>
+      <a href="mailto:zhaoxiongding@gmail.com">zhaoxiongding@gmail.com</a>
+    </footer>
+  </main>
+
+  <div class="toast" id="toast">Link copied</div>
+
+  <script src="data.js"></script>
+  <script>
+    const D = window.ZXDING;
+    const params = new URLSearchParams(location.search);
+    const vid = D.videos.find(v => v.id === params.get('v')) || D.videos.find(v => v.uncensored) || D.videos[0];
+    document.title = `${vid.title} — just Ding 🔔`;
+    document.getElementById('poster').src = vid.cover;
+    document.getElementById('poster').alt = vid.title;
+    document.getElementById('dur-lbl').textContent = vid.duration;
+    document.getElementById('w-title').textContent = vid.title;
+    document.getElementById('w-meta').textContent = `${vid.category} · ${vid.duration}`;
+    document.getElementById('w-desc').textContent = vid.description;
+    document.getElementById('yt-btn').href = vid.youtubeUrl;
+
+    document.getElementById('cc-btn').onclick = (e) => e.target.classList.toggle('on');
+    document.getElementById('play-btn').onclick = () => {
+      if (vid.streamUrl) {
+        const wrap = document.getElementById('player-wrap');
+        wrap.innerHTML = `<video src="${vid.streamUrl}" poster="${vid.cover}" controls autoplay playsinline style="width:100%;height:100%;object-fit:cover;"></video>`;
+      } else {
+        showToast('Connect Cloudflare R2 MP4 URL in data.js to play inline');
+      }
+    };
+
+    document.getElementById('share-btn').onclick = async () => {
+      try { await navigator.clipboard.writeText(location.href); showToast('Link copied'); }
+      catch { showToast('Copy URL from address bar'); }
+    };
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg; t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2200);
+    }
+
+    const ms = document.getElementById('more-shelf');
+    D.videos.filter(v => v.uncensored && v.id !== vid.id).forEach(v => {
+      ms.innerHTML += `
+        <a class="vid-card" href="watch.html?v=${encodeURIComponent(v.id)}">
+          <img class="vid-thumb" src="${v.cover}" alt="${v.title}" loading="lazy" />
+          <div class="vid-title">${v.title}</div>
+          <div class="vid-meta"><span class="unc">Uncensored</span> · ${v.duration}</div>
+        </a>`;
+    });
+  </script>
+</body>
+</html>

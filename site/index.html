@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>just Ding 🔔 — ZX Ding</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="shell">
+    <header class="hero">
+      <img class="avatar" src="images/me_sf.webp" alt="Zhaoxiong Ding" />
+      <h1 class="brand">just Ding 🔔</h1>
+      <p class="bio">Painter. I also make short videos about food, history and tech.</p>
+      <div class="social-pills" id="social-pills"></div>
+      <a class="tier-nudge" href="videos.html#tier-list">Here from a food review? The tier list →</a>
+    </header>
+
+    <section class="sec">
+      <div class="sec-head">
+        <div>
+          <h2 class="sec-title">Uncensored cuts</h2>
+          <div class="sec-sub red">Nothing bleeped</div>
+        </div>
+        <a class="sec-all" href="videos.html">All 3 →</a>
+      </div>
+      <div class="shelf" id="uncensored-shelf"></div>
+    </section>
+
+    <section class="sec">
+      <div class="sec-head">
+        <div>
+          <h2 class="sec-title">Paintings</h2>
+          <div class="sec-sub">Acrylic, Procreate and Blender</div>
+        </div>
+        <a class="sec-all" href="paintings.html">All 10 →</a>
+      </div>
+      <div class="shelf" id="paintings-shelf"></div>
+    </section>
+
+    <section class="sec">
+      <div class="sec-head">
+        <div>
+          <h2 class="sec-title">Sketches</h2>
+          <div class="sec-sub">Portrait studies</div>
+        </div>
+        <a class="sec-all" href="paintings.html#sketches">All 5 →</a>
+      </div>
+      <div class="shelf" id="sketches-shelf"></div>
+    </section>
+
+    <section class="sec" id="about">
+      <div class="sec-head">
+        <div>
+          <h2 class="sec-title">About</h2>
+          <div class="sec-sub">Zhaoxiong Ding · 丁肇雄</div>
+        </div>
+      </div>
+      <img class="about-img" src="images/me_island.webp" alt="Zhaoxiong Ding" />
+      <p class="about-copy">Visual artist, programmer, and storyteller working on <em>Leibstandarte</em>. Uncensored video cuts live here; paintings and sketches stay uncropped.</p>
+      <a class="pill" href="mailto:zhaoxiongding@gmail.com">zhaoxiongding@gmail.com</a>
+    </section>
+
+    <footer class="foot">
+      <span>just Ding 🔔</span>
+      <span>
+        <a href="/privacy/">Privacy</a> ·
+        <a href="/terms/">Terms</a> ·
+        <a href="/data-deletion/">Data Deletion</a>
+      </span>
+    </footer>
+  </main>
+
+  <div class="lightbox" id="lb">
+    <button class="lightbox-close" id="lb-close" aria-label="Close">×</button>
+    <img id="lb-img" alt="" />
+    <div class="lightbox-cap" id="lb-cap"></div>
+  </div>
+
+  <script src="data.js"></script>
+  <script>
+    const D = window.ZXDING;
+    const sp = document.getElementById('social-pills');
+    D.profile.socials.forEach(s => {
+      const a = document.createElement('a');
+      a.className = 'pill'; a.href = s.url; a.target = '_blank'; a.rel = 'noopener';
+      a.textContent = s.label;
+      sp.appendChild(a);
+    });
+
+    const us = document.getElementById('uncensored-shelf');
+    D.videos.filter(v => v.uncensored).forEach(v => {
+      us.innerHTML += `
+        <a class="vid-card" href="watch.html?v=${encodeURIComponent(v.id)}">
+          <img class="vid-thumb" src="${v.cover}" alt="${v.title}" loading="lazy" />
+          <div class="vid-title">${v.title}</div>
+          <div class="vid-meta"><span class="unc">Uncensored</span> · ${v.duration}</div>
+        </a>`;
+    });
+
+    const ps = document.getElementById('paintings-shelf');
+    D.paintings.slice(0, 5).forEach(p => {
+      const el = document.createElement('a');
+      el.className = 'art-card'; el.href = 'paintings.html';
+      el.innerHTML = `<img src="${p.src}" alt="${p.title}" loading="lazy" /><div class="art-title">${p.title}</div><div class="art-meta">${p.medium}</div>`;
+      ps.appendChild(el);
+    });
+
+    const ss = document.getElementById('sketches-shelf');
+    D.sketches.slice(0, 4).forEach(s => {
+      const el = document.createElement('a');
+      el.className = 'art-card'; el.href = 'paintings.html#sketches';
+      el.innerHTML = `<img src="${s.src}" alt="${s.title}" loading="lazy" /><div class="art-title">${s.title}</div><div class="art-meta">${s.medium}</div>`;
+      ss.appendChild(el);
+    });
+  </script>
+</body>
+</html>
