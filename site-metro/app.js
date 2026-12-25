@@ -170,7 +170,7 @@
   // --------------------------------------------------------------------------
   const pivotNav = document.getElementById("metro-pivot");
   const indicator = document.getElementById("pivot-indicator");
-  const tabButtons = Array.from(pivotNav.querySelectorAll(".pivot-tab"));
+  const tabButtons = Array.from(pivotNav.querySelectorAll(".pivot-tab[data-tab]"));
   const panels = Array.from(document.querySelectorAll(".panel"));
   const bgWords = Array.from(document.querySelectorAll(".bg-word"));
 

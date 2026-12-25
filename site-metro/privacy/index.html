@@ -3,56 +3,72 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Privacy Policy — Just Ding 🔔</title>
+  <title>Privacy Policy — Ding Publisher · zxding.com</title>
+  <link rel="icon" type="image/svg+xml" href="/publisher/icon.svg" />
   <link rel="stylesheet" href="/style.css" />
   <style>
-    .legal { max-width: 680px; padding: 12px 0 40px; }
+    .legal { max-width: 720px; padding: 14px 0 48px; }
+    .legal-brand { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+    .legal-brand img { width: 32px; height: 32px; border-radius: 6px; }
+    .legal-brand span { font-family: var(--font-geo); font-weight: 700; letter-spacing: 0.02em; font-size: 14px; }
     .legal h1 { font-family: var(--font-geo); font-size: 34px; margin: 6px 0 12px; letter-spacing: -0.025em; }
     .legal h2 { font-family: var(--font-geo); font-size: 19px; margin: 26px 0 8px; }
-    .legal p, .legal li { font-size: 14.5px; color: var(--ink-soft); line-height: 1.6; }
+    .legal p, .legal li { font-size: 14.5px; color: var(--ink-soft); line-height: 1.65; }
     .legal a { color: var(--vermilion); text-decoration: underline; }
-    .legal code { font-family: "Menlo", monospace; font-size: 0.9em; background: rgba(22,21,18,0.07); padding: 1px 4px; }
+    .legal code { font-family: "Menlo", monospace; font-size: 0.9em; background: rgba(22,21,18,0.07); padding: 1px 5px; }
   </style>
 </head>
 <body>
   <div class="app-shell">
     <header class="pivot-bar">
       <nav class="metro-pivot">
-        <a class="pivot-tab" href="/"><span class="pivot-zh">主页</span><span class="pivot-en">← zxding.com</span></a>
+        <a class="pivot-tab" href="/publisher/"><span class="pivot-zh">发布器</span><span class="pivot-en">← ding publisher</span></a>
+        <a class="pivot-tab" href="/"><span class="pivot-zh">主页</span><span class="pivot-en">zxding.com</span></a>
         <span class="pivot-tab active"><span class="pivot-zh">隐私</span><span class="pivot-en">privacy</span></span>
       </nav>
     </header>
     <main class="legal">
-      <div class="kicker red">Effective date · December 6, 2026</div>
+      <a class="legal-brand" href="/publisher/">
+        <img src="/publisher/icon.svg" alt="Ding Publisher logo" width="32" height="32" />
+        <span>Ding Publisher</span>
+      </a>
+      <div class="kicker red">Effective date · December 24, 2026</div>
       <h1>Privacy Policy</h1>
-      <p>This Privacy Policy applies to <strong>zxding.com</strong> and <strong>Ding Publisher</strong>, a personal publishing tool operated by Just Ding (<code>ding@zxding.com</code>).</p>
-      <h2>1. What Ding Publisher Does</h2>
-      <p>Ding Publisher is a local desktop publishing utility used by the site and channel owner to upload self-authored videos, thumbnails, captions, and posts to their own connected accounts on YouTube, Instagram, Facebook, and X via official platform APIs.</p>
-      <h2>2. Information Accessed</h2>
-      <p>When the account owner authorizes a platform connection via OAuth:</p>
+      <p>This Privacy Policy explains how <strong>Ding Publisher</strong> (available at <a href="https://zxding.com/publisher/">zxding.com/publisher</a>) and <strong>zxding.com</strong>, published by Just Ding (<code>ding@zxding.com</code>), handle user information.</p>
+
+      <h2>1. What Ding Publisher Is</h2>
+      <p><strong>Ding Publisher</strong> is a free, open-source, local-first desktop publishing application for macOS that helps independent video creators organize local video projects and publish their original videos, captions, thumbnails, and posts to their connected accounts on <strong>TikTok</strong>, <strong>YouTube</strong>, <strong>X</strong>, <strong>Meta (Instagram &amp; Facebook)</strong>, and <strong>Bilibili</strong> using official platform APIs.</p>
+
+      <h2>2. Information Accessed via Platform OAuth</h2>
+      <p>Ding Publisher only accesses platform account data after a user explicitly signs in and grants permission through each platform's official OAuth 2.0 consent screen:</p>
       <ul>
-        <li><strong>Google / YouTube:</strong> Access to upload videos, thumbnails, and captions, manage video metadata, and read channel analytics (<code>youtube.upload</code>, <code>youtube.force-ssl</code>, <code>yt-analytics.readonly</code>).</li>
-        <li><strong>Meta (Instagram &amp; Facebook):</strong> Access to publish media and posts to the authorized Instagram Business/Creator account and Facebook Page.</li>
-        <li><strong>X (Twitter):</strong> Access to upload media and publish posts on the authorized account.</li>
+        <li><strong>TikTok:</strong> Basic creator profile details (<code>user.info.basic</code> — display name, username, avatar) and creator posting permissions (<code>creator_info/query</code> — available privacy levels, comment/duet/stitch settings, max duration), plus user-initiated video upload as inbox drafts (<code>video.upload</code>) or direct posts (<code>video.publish</code>).</li>
+        <li><strong>Google / YouTube:</strong> Upload user-selected videos, custom thumbnails, and subtitle tracks, manage video metadata, and read channel analytics (<code>youtube.upload</code>, <code>youtube.force-ssl</code>, <code>yt-analytics.readonly</code>).</li>
+        <li><strong>Meta (Instagram &amp; Facebook):</strong> Publish user-selected media and posts to the user's authorized Instagram Business/Creator account and Facebook Page.</li>
+        <li><strong>X (Twitter):</strong> Upload user-selected media and publish user-authored posts on the authorized account.</li>
       </ul>
-      <h2>3. How Data Is Stored and Used</h2>
+
+      <h2>3. Local-First Storage &amp; Zero External Collection</h2>
       <ul>
-        <li>OAuth credentials and access/refresh tokens are stored <strong>locally on the operator's own computer</strong> (with restricted file permissions) solely to authenticate API requests initiated by the operator.</li>
-        <li>No personal data, analytics data, or OAuth tokens are sold, rented, or shared with third parties, advertisers, or external servers, other than communicating directly with the official Google/YouTube, Meta, and X APIs to perform user-initiated actions.</li>
+        <li><strong>No central servers or databases:</strong> Ding Publisher runs entirely on the user's own computer. We do not operate a backend server that collects, stores, or proxies your OAuth tokens, videos, captions, or analytics.</li>
+        <li><strong>Local token storage:</strong> OAuth credentials and access/refresh tokens are saved strictly in a private local folder on the user's machine (<code>~/.config/ding-publisher/</code> with owner-only file permissions <code>0600</code>) solely to authenticate API requests explicitly triggered by the user.</li>
+        <li><strong>No selling or third-party sharing:</strong> No user data, profile metadata, or OAuth tokens are sold, rented, or shared with third parties, data brokers, or advertisers. Data is transmitted directly from the user's desktop app to the official TikTok, Google/YouTube, Meta, or X APIs when the user clicks publish or refresh.</li>
         <li><strong>Google API Services User Data Policy:</strong> Ding Publisher's use and transfer of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements.</li>
       </ul>
-      <h2>4. Data Retention and Revocation</h2>
-      <p>Tokens remain stored locally only while the integration is in use. You may revoke access or request data deletion at any time:</p>
+
+      <h2>4. Data Retention, Revocation &amp; Deletion</h2>
+      <p>Tokens remain solely on your local computer for as long as you choose to keep an account connected. You can revoke access and delete all local data at any time:</p>
       <ul>
+        <li><strong>TikTok:</strong> Open the TikTok app → <strong>Profile</strong> → <strong>Menu (☰)</strong> → <strong>Settings and privacy</strong> → <strong>Security and permissions</strong> → <strong>Apps and services permissions</strong> → select <strong>Ding Publisher</strong> → <strong>Remove access</strong>.</li>
         <li><strong>Google / YouTube:</strong> Revoke access in <a href="https://myaccount.google.com/permissions">Google Account Permissions</a>.</li>
-        <li><strong>Meta (Instagram / Facebook):</strong> Remove the app in Facebook/Instagram Business Integrations settings.</li>
+        <li><strong>Meta (Instagram / Facebook):</strong> Remove <strong>Ding Publisher</strong> in Facebook/Instagram Business Integrations settings.</li>
         <li><strong>X:</strong> Revoke access in X Settings → Security and account access → Apps and sessions.</li>
-        <li>See <a href="/data-deletion/">User Data Deletion Instructions</a> or email <a href="mailto:ding@zxding.com">ding@zxding.com</a>.</li>
+        <li><strong>Local cleanup:</strong> Delete <code>~/.config/ding-publisher/</code> on your computer. See full <a href="/data-deletion/">User Data Deletion Instructions</a> or contact <a href="mailto:ding@zxding.com">ding@zxding.com</a>.</li>
       </ul>
     </main>
     <footer class="foot">
-      <span>Just Ding 🔔</span>
-      <span class="foot-links"><a href="/">Home</a> · <a href="/terms/">Terms</a> · <a href="/data-deletion/">Data Deletion</a></span>
+      <span>Ding Publisher · Just Ding 🔔</span>
+      <span class="foot-links"><a href="/publisher/">Ding Publisher</a> · <a href="/">Home</a> · <a href="/terms/">Terms</a> · <a href="/data-deletion/">Data Deletion</a></span>
     </footer>
   </div>
 </body>
