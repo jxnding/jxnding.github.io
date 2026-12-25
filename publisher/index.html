@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#EFE9DC" />
+  <title>Ding Publisher — Multi-Platform Desktop Video Publisher for Creators</title>
+  <meta name="description" content="Ding Publisher is a free, open-source macOS desktop application for independent video creators to organize local video assets and publish directly to TikTok, YouTube, X, and Bilibili via official OAuth APIs." />
+  <link rel="icon" type="image/svg+xml" href="/publisher/icon.svg" />
+  <link rel="stylesheet" href="/style.css" />
+  <style>
+    .pub-main { padding: 18px 0 56px; max-width: 1080px; }
+    .pub-hero {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 28px;
+      align-items: center;
+      padding: 20px 0 34px;
+      border-bottom: 1.5px solid var(--rule-dark);
+    }
+    .pub-logo {
+      width: 112px;
+      height: 112px;
+      border-radius: 22px;
+      box-shadow: 0 12px 30px rgba(22, 21, 18, 0.16);
+      flex: none;
+    }
+    .pub-title {
+      font-family: var(--font-geo);
+      font-size: clamp(34px, 5vw, 52px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.04;
+      margin: 6px 0 10px;
+    }
+    .pub-sub {
+      font-size: 16px;
+      color: var(--ink-soft);
+      max-width: 660px;
+      margin: 0 0 18px;
+      line-height: 1.58;
+    }
+    .pub-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+    .pub-meta-strip {
+      margin-top: 12px;
+      font-size: 12px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .pub-section {
+      padding: 32px 0 0;
+    }
+    .pub-sec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-bottom: 1px solid var(--rule);
+      padding-bottom: 8px;
+      margin-bottom: 18px;
+    }
+    .pub-sec-title {
+      font-family: var(--font-geo);
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin: 0;
+    }
+    .pub-shots {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    .pub-shot {
+      margin: 0;
+      background: var(--paper-hi);
+      border: 1px solid var(--rule);
+    }
+    .pub-shot img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-bottom: 1px solid var(--rule);
+    }
+    .pub-shot figcaption {
+      padding: 12px 14px;
+      font-size: 13px;
+      color: var(--ink-soft);
+      line-height: 1.5;
+    }
+    .pub-shot strong { color: var(--ink); }
+    .pub-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+    .pub-card {
+      background: var(--paper-hi);
+      border: 1px solid var(--rule);
+      border-top: 3px solid var(--ink);
+      padding: 16px 18px;
+    }
+    .pub-card.accent { border-top-color: var(--vermilion); }
+    .pub-card h3 {
+      font-family: var(--font-geo);
+      font-size: 16px;
+      margin: 0 0 6px;
+      letter-spacing: -0.01em;
+    }
+    .pub-card p {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--ink-soft);
+      line-height: 1.55;
+    }
+    .pub-steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .pub-step {
+      padding: 16px 18px;
+      background: var(--paper-hi);
+      border: 1px solid var(--rule);
+    }
+    .pub-step-num {
+      font-family: var(--font-geo);
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--vermilion);
+      letter-spacing: 0.1em;
+      margin-bottom: 6px;
+    }
+    .pub-step h3 {
+      font-family: var(--font-geo);
+      font-size: 15.5px;
+      margin: 0 0 6px;
+    }
+    .pub-step p {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--ink-soft);
+      line-height: 1.55;
+    }
+    .pub-step code {
+      font-family: "Menlo", monospace;
+      font-size: 0.88em;
+      background: rgba(22, 21, 18, 0.07);
+      padding: 1px 5px;
+    }
+    .pub-install-box {
+      margin-top: 18px;
+      padding: 16px 18px;
+      background: #161512;
+      color: #EFE9DC;
+      font-family: "Menlo", monospace;
+      font-size: 12.5px;
+      line-height: 1.6;
+      overflow-x: auto;
+    }
+    @media (max-width: 780px) {
+      .pub-hero { grid-template-columns: 1fr; gap: 16px; }
+      .pub-logo { width: 84px; height: 84px; border-radius: 16px; }
+      .pub-shots, .pub-grid, .pub-steps { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-stage" aria-hidden="true">
+    <div class="bg-track">
+      <span class="bg-word" style="opacity:1">DING PUBLISHER</span>
+    </div>
+  </div>
+
+  <div class="app-shell">
+    <header class="pivot-bar">
+      <nav class="metro-pivot" aria-label="Navigation">
+        <span class="pivot-tab active"><span class="pivot-zh">发布器</span><span class="pivot-en">ding publisher</span></span>
+        <a class="pivot-tab" href="/"><span class="pivot-zh">主页</span><span class="pivot-en">zxding.com</span></a>
+        <a class="pivot-tab" href="/privacy/"><span class="pivot-zh">隐私</span><span class="pivot-en">privacy</span></a>
+        <a class="pivot-tab" href="/terms/"><span class="pivot-zh">条款</span><span class="pivot-en">terms</span></a>
+      </nav>
+    </header>
+
+    <main class="pub-main">
+      <!-- HERO -->
+      <section class="pub-hero">
+        <img class="pub-logo" src="/publisher/icon.svg" alt="Ding Publisher app icon" width="112" height="112" />
+        <div>
+          <div class="kicker red">MACOS DESKTOP APPLICATION · FREE &amp; OPEN SOURCE (MIT) · v1.0.0</div>
+          <h1 class="pub-title">Ding Publisher</h1>
+          <p class="pub-sub">
+            A local-first desktop publishing studio for independent video creators. Review your vertical &amp; landscape renders, covers, captions, and subtitles in one workspace—then publish directly to <strong>TikTok</strong>, <strong>YouTube</strong>, <strong>X</strong>, and <strong>Bilibili</strong> via official OAuth APIs.
+          </p>
+          <div class="pub-cta-row">
+            <a class="metro-btn accent" href="https://github.com/jxnding/ding-publisher/releases/download/v1.0.0/Ding-Publisher-v1.0.0-macOS.zip">Download for macOS (.zip) ↓</a>
+            <a class="metro-btn" href="https://github.com/jxnding/ding-publisher" target="_blank" rel="noopener">GitHub Repository ↗</a>
+            <a class="metro-btn" href="https://github.com/jxnding/ding-publisher/releases/tag/v1.0.0" target="_blank" rel="noopener">Release Notes</a>
+          </div>
+          <div class="pub-meta-strip">macOS 13+ · Requires Node.js 20+ · Zero cloud servers · OAuth tokens stored locally</div>
+        </div>
+      </section>
+
+      <!-- SCREENSHOTS -->
+      <section class="pub-section">
+        <div class="pub-sec-head">
+          <h2 class="pub-sec-title">Inside Ding Publisher</h2>
+          <span class="kicker red">01 · DESKTOP INTERFACE</span>
+        </div>
+        <div class="pub-shots">
+          <figure class="pub-shot">
+            <img src="/publisher/screenshot-tiktok.png" alt="Ding Publisher TikTok Direct Post compliance interface showing creator profile, privacy selector, interaction toggles, commercial content disclosure, and Music Usage Confirmation" loading="lazy" />
+            <figcaption><strong>TikTok Direct Post &amp; Drafts:</strong> Live creator profile via <code>creator_info/query</code>, explicit privacy selection, Comment/Duet/Stitch controls, commercial content disclosure, and Music Usage Confirmation before publishing.</figcaption>
+          </figure>
+          <figure class="pub-shot">
+            <img src="/publisher/screenshot-overview.png" alt="Ding Publisher multi-platform episode overview matrix" loading="lazy" />
+            <figcaption><strong>Multi-Platform Overview:</strong> Inspect delivery videos, aspect ratios, covers, captions, and upload state across TikTok, YouTube, X, Bilibili, Xiaohongshu, and Douyin from one folder.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- SUPPORTED PLATFORMS -->
+      <section class="pub-section">
+        <div class="pub-sec-head">
+          <h2 class="pub-sec-title">Official API Integrations</h2>
+          <span class="kicker red">02 · PLATFORMS</span>
+        </div>
+        <div class="pub-grid">
+          <div class="pub-card accent">
+            <h3>TikTok — Content Posting API v2</h3>
+            <p>Connect your TikTok account via OAuth 2.0 PKCE. Fetch live posting permissions and max video duration via <code>creator_info/query</code>, then publish directly (<code>video.publish</code>) with explicit privacy, interaction, and commercial disclosure settings—or send videos as Inbox drafts (<code>video.upload</code>).</p>
+          </div>
+          <div class="pub-card">
+            <h3>YouTube — Data API v3</h3>
+            <p>Resumable MP4 uploads with custom cover thumbnails, English <code>.srt</code> subtitle tracks, privacy selection (Private / Unlisted / Public), and synthetic media disclosure flags.</p>
+          </div>
+          <div class="pub-card">
+            <h3>X — API v2</h3>
+            <p>Chunked video media uploads paired with single posts or multi-post reply threads, editable directly inside the desktop app before posting.</p>
+          </div>
+          <div class="pub-card">
+            <h3>Bilibili &amp; Manual Creator Cards</h3>
+            <p>Automated landscape/vertical uploads via <code>biliup</code>, plus instant one-click copy and Finder reveal cards for Xiaohongshu (小红书), Douyin (抖音), and Meta Business Suite.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- HOW IT WORKS -->
+      <section class="pub-section">
+        <div class="pub-sec-head">
+          <h2 class="pub-sec-title">Get Started in 60 Seconds</h2>
+          <span class="kicker red">03 · WORKFLOW</span>
+        </div>
+        <div class="pub-steps">
+          <div class="pub-step">
+            <div class="pub-step-num">STEP 01</div>
+            <h3>Install &amp; Pick Workspace</h3>
+            <p>Unzip <code>Ding Publisher.app</code> and open it on macOS. It includes a ready-to-preview sample episode in <code>~/Documents/DingPublisher</code>, or select any project folder via <strong>File → Open Workspace Folder…</strong>.</p>
+          </div>
+          <div class="pub-step">
+            <div class="pub-step-num">STEP 02</div>
+            <h3>Sign In via Official OAuth</h3>
+            <p>Open <strong>Accounts</strong> and authorize TikTok, YouTube, or X. Tokens are written strictly to your local machine (<code>~/.config/ding-publisher/</code>, mode <code>0600</code>)—zero external servers.</p>
+          </div>
+          <div class="pub-step">
+            <div class="pub-step-num">STEP 03</div>
+            <h3>Review &amp; Publish</h3>
+            <p>Preview your video and edit captions per platform. For TikTok Direct Post, choose privacy, interaction toggles, and disclosure settings, confirm TikTok's Music Usage terms, and click Publish.</p>
+          </div>
+        </div>
+        <pre class="pub-install-box"># Or run Ding Publisher directly from open-source code (Node.js 20+):
+git clone https://github.com/jxnding/ding-publisher.git
+cd ding-publisher
+PUBLISHER_ROOT=./examples node src/server.mjs</pre>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <span>Ding Publisher · Built by Just Ding 🔔 · <a href="mailto:ding@zxding.com">ding@zxding.com</a></span>
+      <span class="foot-links">
+        <a href="/">zxding.com</a> ·
+        <a href="https://github.com/jxnding/ding-publisher" target="_blank" rel="noopener">GitHub</a> ·
+        <a href="/privacy/">Privacy</a> ·
+        <a href="/terms/">Terms</a> ·
+        <a href="/data-deletion/">Data Deletion</a>
+      </span>
+    </footer>
+  </div>
+</body>
+</html>

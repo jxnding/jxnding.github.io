@@ -3,40 +3,51 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>User Data Deletion — Just Ding 🔔</title>
+  <title>User Data Deletion — Ding Publisher · zxding.com</title>
+  <link rel="icon" type="image/svg+xml" href="/publisher/icon.svg" />
   <link rel="stylesheet" href="/style.css" />
   <style>
-    .legal { max-width: 680px; padding: 12px 0 40px; }
+    .legal { max-width: 720px; padding: 14px 0 48px; }
+    .legal-brand { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+    .legal-brand img { width: 32px; height: 32px; border-radius: 6px; }
+    .legal-brand span { font-family: var(--font-geo); font-weight: 700; letter-spacing: 0.02em; font-size: 14px; }
     .legal h1 { font-family: var(--font-geo); font-size: 34px; margin: 6px 0 12px; letter-spacing: -0.025em; }
     .legal h2 { font-family: var(--font-geo); font-size: 19px; margin: 26px 0 8px; }
-    .legal p, .legal li { font-size: 14.5px; color: var(--ink-soft); line-height: 1.6; }
+    .legal p, .legal li { font-size: 14.5px; color: var(--ink-soft); line-height: 1.65; }
     .legal a { color: var(--vermilion); text-decoration: underline; }
+    .legal code { font-family: "Menlo", monospace; font-size: 0.9em; background: rgba(22,21,18,0.07); padding: 1px 5px; }
   </style>
 </head>
 <body>
   <div class="app-shell">
     <header class="pivot-bar">
       <nav class="metro-pivot">
-        <a class="pivot-tab" href="/"><span class="pivot-zh">主页</span><span class="pivot-en">← zxding.com</span></a>
+        <a class="pivot-tab" href="/publisher/"><span class="pivot-zh">发布器</span><span class="pivot-en">← ding publisher</span></a>
+        <a class="pivot-tab" href="/"><span class="pivot-zh">主页</span><span class="pivot-en">zxding.com</span></a>
         <span class="pivot-tab active"><span class="pivot-zh">删除</span><span class="pivot-en">data deletion</span></span>
       </nav>
     </header>
     <main class="legal">
-      <div class="kicker red">Effective date · December 6, 2026</div>
+      <a class="legal-brand" href="/publisher/">
+        <img src="/publisher/icon.svg" alt="Ding Publisher logo" width="32" height="32" />
+        <span>Ding Publisher</span>
+      </a>
+      <div class="kicker red">Effective date · December 24, 2026</div>
       <h1>User Data Deletion</h1>
-      <p>Ding Publisher stores OAuth tokens and configuration locally on the operator's own machine and does not maintain an external user database.</p>
-      <h2>How to Delete Your Data and Revoke Access</h2>
+      <p><strong>Ding Publisher</strong> is a local-first desktop application. OAuth tokens and configuration are stored exclusively on your own computer and are never transmitted to or stored in any external database operated by us.</p>
+      <h2>How to Revoke Access &amp; Delete All Local Data</h2>
       <ol>
-        <li><strong>Meta (Facebook &amp; Instagram):</strong> Open Facebook <strong>Settings &amp; Privacy</strong> → <strong>Settings</strong> → <strong>Security and Login</strong> → <strong>Business Integrations</strong> (or <strong>Apps and Websites</strong>), select <strong>Ding Publisher</strong>, and click <strong>Remove</strong>.</li>
+        <li><strong>TikTok:</strong> Open TikTok → <strong>Profile</strong> → <strong>Menu (☰)</strong> → <strong>Settings and privacy</strong> → <strong>Security and permissions</strong> → <strong>Apps and services permissions</strong> → select <strong>Ding Publisher</strong> → <strong>Remove access</strong>.</li>
         <li><strong>Google / YouTube:</strong> Open <a href="https://myaccount.google.com/permissions">Google Account Permissions</a>, select <strong>Ding Publisher</strong>, and click <strong>Remove Access</strong>.</li>
+        <li><strong>Meta (Facebook &amp; Instagram):</strong> Open Facebook <strong>Settings &amp; Privacy</strong> → <strong>Settings</strong> → <strong>Security and Login</strong> → <strong>Business Integrations</strong> (or <strong>Apps and Websites</strong>), select <strong>Ding Publisher</strong>, and click <strong>Remove</strong>.</li>
         <li><strong>X:</strong> Open X <strong>Settings and privacy</strong> → <strong>Security and account access</strong> → <strong>Apps and sessions</strong> → <strong>Connected apps</strong>, and revoke access.</li>
-        <li><strong>Local token removal:</strong> Delete the local OAuth token files from the operator's local configuration directory on the machine running Ding Publisher.</li>
+        <li><strong>Delete local tokens:</strong> Remove the local credentials directory <code>~/.config/ding-publisher/</code> on your computer.</li>
       </ol>
-      <p>If you have any questions or would like confirmation of data deletion, contact <a href="mailto:ding@zxding.com">ding@zxding.com</a>.</p>
+      <p>If you need assistance or confirmation of data deletion, email <a href="mailto:ding@zxding.com">ding@zxding.com</a>.</p>
     </main>
     <footer class="foot">
-      <span>Just Ding 🔔</span>
-      <span class="foot-links"><a href="/">Home</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a></span>
+      <span>Ding Publisher · Just Ding 🔔</span>
+      <span class="foot-links"><a href="/publisher/">Ding Publisher</a> · <a href="/">Home</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a></span>
     </footer>
   </div>
 </body>
