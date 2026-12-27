@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#143622" />
+  <meta name="description" content="Stackipedia — A cozy, fast-paced tile-stacking sorting puzzle game with 6 illustrated themes, mystery tiles, daily space challenges, and 48 collectible fun facts." />
+  <meta property="og:title" content="Stackipedia — Sorting Puzzle & Fun Fact Encyclopedia" />
+  <meta property="og:description" content="Sort, fuse, and stack illustrated tiles across 50 levels and Daily Space Challenges to unlock 48 bite-sized fun facts." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://zxding.com/stackipedia/" />
+  <title>Stackipedia</title>
+  <style>
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #143622;
+    }
+    #game-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      touch-action: none;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="game-canvas"></canvas>
+  <script src="bundle.js"></script>
+</body>
+</html>
