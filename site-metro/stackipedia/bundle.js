@@ -2252,6 +2252,7 @@ const I18N = {
     settings: 'Settings',
     language: 'Language',
     soundFx: 'Sound FX',
+    doubleTapMove: 'Double-Tap Move',
     soundOn: 'ON',
     soundOff: 'OFF',
     selectLevel: 'Select Level',
@@ -2389,6 +2390,7 @@ const I18N = {
     settings: '设置',
     language: '语言',
     soundFx: '音效',
+    doubleTapMove: '双击快捷移动',
     soundOn: '开启',
     soundOff: '关闭',
     selectLevel: '选择关卡',
@@ -2680,6 +2682,7 @@ function createGameEngine(platform, audio, hooks = {}) {
   const prefs = {
     lang: 'en',
     sfx: true,
+    doubleTapQuickMove: true,
     currentLevel: 1,
     clearedLevels: [],
     gems: STARTER_GEMS,
@@ -2788,6 +2791,9 @@ function createGameEngine(platform, audio, hooks = {}) {
         if (parsed && typeof parsed === 'object') {
           if (parsed.lang === 'en' || parsed.lang === 'zh') prefs.lang = parsed.lang;
           if (typeof parsed.sfx === 'boolean') prefs.sfx = parsed.sfx;
+          if (typeof parsed.doubleTapQuickMove === 'boolean') {
+            prefs.doubleTapQuickMove = parsed.doubleTapQuickMove;
+          }
           if (typeof parsed.currentLevel === 'number' && parsed.currentLevel >= 1) {
             prefs.currentLevel = parsed.currentLevel;
           }
@@ -2928,7 +2934,31 @@ function createGameEngine(platform, audio, hooks = {}) {
     return bestCols;
   }
 
+  const DOUBLE_TAP_WINDOW_MS = 350;
+  let lastTap = { source: null, index: -1, time: 0 };
+
+  function resetLastTap() {
+    lastTap = { source: null, index: -1, time: 0 };
+  }
+
+  function getValidColsForCol(fromIdx) {
+    const valid = [];
+    for (let to = 0; to < state.cols.length; to++) {
+      if (canMoveColToCol(fromIdx, to)) valid.push(to);
+    }
+    return valid;
+  }
+
+  function getValidColsForDock(slotIdx) {
+    const valid = [];
+    for (let to = 0; to < state.cols.length; to++) {
+      if (canMoveDockToCol(slotIdx, to)) valid.push(to);
+    }
+    return valid;
+  }
+
   function resetRoundState(config, theme, isDaily, dateKey, rng) {
+    resetLastTap();
     state.isDaily = isDaily;
     state.dailyDateKey = dateKey || '';
     state.config = config;
@@ -3324,12 +3354,29 @@ function createGameEngine(platform, audio, hooks = {}) {
     if (!state.selection) {
       if (col.tiles.length === 0) return;
       state.selection = { source: 'col', index: colIdx };
+      lastTap = { source: 'col', index: colIdx, time: Date.now() };
       const grp = getTopGroup(colIdx);
       audio.pickup(grp ? grp.count : 1);
       return;
     }
 
     if (state.selection.source === 'col' && state.selection.index === colIdx) {
+      const now = Date.now();
+      const isDoubleTap =
+        prefs.doubleTapQuickMove &&
+        lastTap.source === 'col' &&
+        lastTap.index === colIdx &&
+        now - lastTap.time <= DOUBLE_TAP_WINDOW_MS;
+      resetLastTap();
+
+      if (isDoubleTap) {
+        const validCols = getValidColsForCol(colIdx);
+        if (validCols.length === 1) {
+          executeColToCol(colIdx, validCols[0]);
+          return;
+        }
+      }
+
       state.selection = null;
       audio.deselect();
       return;
@@ -3338,12 +3385,15 @@ function createGameEngine(platform, audio, hooks = {}) {
     if (state.selection.source === 'dock') {
       const slotIdx = state.selection.index;
       if (canMoveDockToCol(slotIdx, colIdx)) {
+        resetLastTap();
         executeDockToCol(slotIdx, colIdx);
       } else if (col.tiles.length > 0) {
         state.selection = { source: 'col', index: colIdx };
+        lastTap = { source: 'col', index: colIdx, time: Date.now() };
         const grp = getTopGroup(colIdx);
         audio.pickup(grp ? grp.count : 1);
       } else {
+        resetLastTap();
         emit('onShakeLane', { colIdx });
         audio.error();
       }
@@ -3352,12 +3402,15 @@ function createGameEngine(platform, audio, hooks = {}) {
 
     const fromIdx = state.selection.index;
     if (canMoveColToCol(fromIdx, colIdx)) {
+      resetLastTap();
       executeColToCol(fromIdx, colIdx);
     } else if (col.tiles.length > 0) {
       state.selection = { source: 'col', index: colIdx };
+      lastTap = { source: 'col', index: colIdx, time: Date.now() };
       const grp = getTopGroup(colIdx);
       audio.pickup(grp ? grp.count : 1);
     } else {
+      resetLastTap();
       emit('onShakeLane', { colIdx });
       audio.error();
     }
@@ -3416,6 +3469,7 @@ function createGameEngine(platform, audio, hooks = {}) {
 
     const slotTile = state.dock[slotIdx];
     if (state.selection && state.selection.source === 'col' && !slotTile) {
+      resetLastTap();
       executeColToDock(state.selection.index, slotIdx);
       return;
     }
@@ -3427,6 +3481,22 @@ function createGameEngine(platform, audio, hooks = {}) {
       state.dock[state.selection.index] &&
       state.dock[state.selection.index].type === slotTile.type
     ) {
+      const now = Date.now();
+      const isDoubleTap =
+        prefs.doubleTapQuickMove &&
+        lastTap.source === 'dock' &&
+        lastTap.index === slotIdx &&
+        now - lastTap.time <= DOUBLE_TAP_WINDOW_MS;
+      resetLastTap();
+
+      if (isDoubleTap) {
+        const validCols = getValidColsForDock(slotIdx);
+        if (validCols.length === 1) {
+          executeDockToCol(slotIdx, validCols[0]);
+          return;
+        }
+      }
+
       state.selection = null;
       audio.deselect();
       return;
@@ -3438,6 +3508,7 @@ function createGameEngine(platform, audio, hooks = {}) {
         .slice(0, openSlots)
         .filter((tItem) => tItem && tItem.type === slotTile.type).length;
       state.selection = { source: 'dock', index: slotIdx };
+      lastTap = { source: 'dock', index: slotIdx, time: Date.now() };
       audio.pickup(matchingCount);
     }
   }
@@ -3807,6 +3878,13 @@ function createGameEngine(platform, audio, hooks = {}) {
     savePrefs();
   }
 
+  function toggleDoubleTapQuickMove() {
+    prefs.doubleTapQuickMove = !prefs.doubleTapQuickMove;
+    resetLastTap();
+    savePrefs();
+    audio.tap();
+  }
+
   /* ==================== WIN / FINALE / FUN FACT ==================== */
   function handleWin() {
     state.won = true;
@@ -3962,6 +4040,7 @@ function createGameEngine(platform, audio, hooks = {}) {
     claimThemeMastery,
     setLanguage,
     toggleSound,
+    toggleDoubleTapQuickMove,
     selectFunFactItem,
     openLevelCompleteModal,
     goNextAfterWin,
@@ -4760,7 +4839,7 @@ function drawSettingsModal(ctx, w, h, engine, hits, atlasImg, manifest, palette)
   const { prefs, state, CONFIG } = engine;
   const { cx, cy, cw, ch } = drawModalFrame(ctx, w, h, hits, {
     cardW: 360,
-    cardH: 520,
+    cardH: 548,
     title: tr.settings,
     iconKey: 'ui.gear',
     dismissible: true,
@@ -4770,7 +4849,7 @@ function drawSettingsModal(ctx, w, h, engine, hits, atlasImg, manifest, palette)
     accentColor: palette.accent
   });
 
-  let y = cy + 62;
+  let y = cy + 60;
 
   // Language Row
   ctx.save();
@@ -4778,7 +4857,7 @@ function drawSettingsModal(ctx, w, h, engine, hits, atlasImg, manifest, palette)
   ctx.fillStyle = '#334155';
   ctx.textAlign = 'left';
   ctx.textBaseline = 'middle';
-  ctx.fillText(tr.language, cx + 18, y + 16);
+  ctx.fillText(tr.language, cx + 18, y + 15);
   ctx.restore();
 
   const btnW = 68;
@@ -4789,7 +4868,7 @@ function drawSettingsModal(ctx, w, h, engine, hits, atlasImg, manifest, palette)
     { id: 'zh', label: '中文', x: zhX }
   ].forEach((opt) => {
     const active = prefs.lang === opt.id;
-    drawBevelButton(ctx, opt.x, y, btnW, 32, 10, active
+    drawBevelButton(ctx, opt.x, y, btnW, 30, 10, active
       ? { bgTop: '#4ADE80', bgBot: '#22C55E', lip: '#15803D', lipHeight: 3 }
       : { bgTop: '#F1F5F9', bgBot: '#E2E8F0', lip: '#CBD5E1', lipHeight: 2 }
     );
@@ -4798,12 +4877,12 @@ function drawSettingsModal(ctx, w, h, engine, hits, atlasImg, manifest, palette)
     ctx.fillStyle = active ? '#FFFFFF' : '#475569';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    ctx.fillText(opt.label, opt.x + btnW / 2, y + 15);
+    ctx.fillText(opt.label, opt.x + btnW / 2, y + 14.5);
     ctx.restore();
-    hits.add(opt.x, y, btnW, 32, () => engine.setLanguage(opt.id));
+    hits.add(opt.x, y, btnW, 30, () => engine.setLanguage(opt.id));
   });
 
-  y += 42;
+  y += 38;
 
   // Sound FX Row
   ctx.save();
@@ -4811,11 +4890,11 @@ function drawSettingsModal(ctx, w, h, engine, hits, atlasImg, manifest, palette)
   ctx.fillStyle = '#334155';
   ctx.textAlign = 'left';
   ctx.textBaseline = 'middle';
-  ctx.fillText(tr.soundFx, cx + 18, y + 16);
+  ctx.fillText(tr.soundFx, cx + 18, y + 15);
   ctx.restore();
 
-  const sfxX = cx + cw - 18 - 84;
-  drawBevelButton(ctx, sfxX, y, 84, 32, 10, prefs.sfx
+  const toggleX = cx + cw - 18 - 84;
+  drawBevelButton(ctx, toggleX, y, 84, 30, 10, prefs.sfx
     ? { bgTop: '#38BDF8', bgBot: '#0EA5E9', lip: '#0369A1', lipHeight: 3 }
     : { bgTop: '#F1F5F9', bgBot: '#E2E8F0', lip: '#CBD5E1', lipHeight: 2 }
   );
@@ -4824,11 +4903,35 @@ function drawSettingsModal(ctx, w, h, engine, hits, atlasImg, manifest, palette)
   ctx.fillStyle = prefs.sfx ? '#FFFFFF' : '#64748B';
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
-  ctx.fillText(prefs.sfx ? tr.soundOn : tr.soundOff, sfxX + 42, y + 15);
+  ctx.fillText(prefs.sfx ? tr.soundOn : tr.soundOff, toggleX + 42, y + 14.5);
   ctx.restore();
-  hits.add(sfxX, y, 84, 32, () => engine.toggleSound());
+  hits.add(toggleX, y, 84, 30, () => engine.toggleSound());
 
-  y += 44;
+  y += 38;
+
+  // Double-Tap Quick Move Row
+  ctx.save();
+  ctx.font = font(13, 800);
+  ctx.fillStyle = '#334155';
+  ctx.textAlign = 'left';
+  ctx.textBaseline = 'middle';
+  ctx.fillText(tr.doubleTapMove, cx + 18, y + 15, cw - 130);
+  ctx.restore();
+
+  drawBevelButton(ctx, toggleX, y, 84, 30, 10, prefs.doubleTapQuickMove
+    ? { bgTop: '#4ADE80', bgBot: '#22C55E', lip: '#15803D', lipHeight: 3 }
+    : { bgTop: '#F1F5F9', bgBot: '#E2E8F0', lip: '#CBD5E1', lipHeight: 2 }
+  );
+  ctx.save();
+  ctx.font = font(13, 800);
+  ctx.fillStyle = prefs.doubleTapQuickMove ? '#FFFFFF' : '#64748B';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText(prefs.doubleTapQuickMove ? tr.soundOn : tr.soundOff, toggleX + 42, y + 14.5);
+  ctx.restore();
+  hits.add(toggleX, y, 84, 30, () => engine.toggleDoubleTapQuickMove());
+
+  y += 40;
 
   // Level Select Header + Cleared Count
   const highestUnlocked = engine.getHighestUnlockedLevel();
